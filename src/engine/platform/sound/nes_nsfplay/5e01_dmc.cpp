@@ -157,7 +157,7 @@ namespace xgm
   // 三角波チャンネルの計算 戻り値は0-15
   unsigned int I5E01_DMC::calc_tri(unsigned int clocks)
   {
-    static unsigned int tritbl[4][32] = 
+    static unsigned int wavtbl[4][32] =
     {
       {
         15,14,13,12,11,10, 9, 8,
