@@ -44,7 +44,7 @@ namespace xgm
 
   I5E01_DMC::I5E01_DMC() : GETA_BITS(20)
   {
-    SetClock DEFAULT_CLOCK);
+    SetClock (DEFAULT_CLOCK);
     SetRate (DEFAULT_RATE);
     SetPal (false);
     option[OPT_ENABLE_4011] = 0;
