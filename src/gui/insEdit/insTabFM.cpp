@@ -151,7 +151,7 @@ const char* opzWaveforms[8]={
   _N("Sine"),
   _N("Triangle"),
   _N("Cut Sine"),
-  _N("Cut Triangle"),
+  _N("Half Triangle"),
   _N("Squished Sine"),
   _N("Squished Triangle"),
   _N("Squished AbsSine"),

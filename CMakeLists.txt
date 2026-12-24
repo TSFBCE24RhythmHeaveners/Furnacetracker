@@ -882,6 +882,7 @@ src/engine/platform/ym2608.cpp
 src/engine/platform/ym2608ext.cpp
 src/engine/platform/ym2610.cpp
 src/engine/platform/ym2610ext.cpp
+src/engine/platform/yam10.cpp
 src/engine/platform/ym2610b.cpp
 src/engine/platform/ym2610bext.cpp
 src/engine/platform/ay.cpp
@@ -1070,6 +1071,7 @@ src/gui/insEdit/vic.cpp
 src/gui/insEdit/vrc6.cpp
 src/gui/insEdit/vrc6saw.cpp
 src/gui/insEdit/x1_010.cpp
+src/gui/insEdit/yam10.cpp
 src/gui/insEdit/ymf292.cpp
 src/gui/insEdit/ymz280b.cpp
 
