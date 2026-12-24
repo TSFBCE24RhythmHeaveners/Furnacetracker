@@ -494,7 +494,7 @@ namespace xgm
     counter[1] = 0;
     counter[2] = 0;
     tphase = 0;
-    tduty = 1;
+    tduty = 0;
     nfreq = wavlen_table[0][0];
     dfreq = freq_table[0][0];
     tri_freq = 0;
