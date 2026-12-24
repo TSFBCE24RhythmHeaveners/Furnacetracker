@@ -341,7 +341,13 @@ const char* cmdName[]={
   "KLATTSCH_BW_SCALE",
   "KLATTSCH_FORMANT_SHIFT",
 
-  "TEST_REG"
+  "TEST_REG",
+
+  "I8244_RATE",
+  "I8244_PULSE_WIDTH",
+  "I8244_RECIRCULATE",
+  "I8244_CYCLES",
+  "I8244_NOISE"
 };
 
 // fail build if you forgot to update the array

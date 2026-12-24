@@ -939,6 +939,7 @@ src/engine/platform/bifurcator.cpp
 src/engine/platform/klattsch.cpp
 src/engine/platform/sid2.cpp
 src/engine/platform/sid3.cpp
+src/engine/platform/i8244.cpp
 src/engine/platform/multipcm.cpp
 src/engine/platform/pcmdac.cpp
 src/engine/platform/dummy.cpp
@@ -1024,6 +1025,7 @@ src/gui/insEdit/gbaminmod.cpp
 src/gui/insEdit/gb.cpp
 src/gui/insEdit/k007232.cpp
 src/gui/insEdit/k053260.cpp
+src/gui/insEdit/i8244.cpp
 src/gui/insEdit/klattsch.cpp
 src/gui/insEdit/mikey.cpp
 src/gui/insEdit/msm5232.cpp

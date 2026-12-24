@@ -272,6 +272,7 @@ the channel count is stored in the file in order to allow Furnace to load files 
 - 0xe3: Watara Supervision - 4 channels
 - 0xe4: Namco Pole Position WSG - 8 channels
 - 0xe5: µPD1771C-017 - 4 channels
+- 0xe6: Intel 8244 - 1 channel
 - 0xe7: klattsch - 1 channel
 - 0xe9: Philips SAA1099 with timers - 8 channels
 - 0xf0: SID2 - 3 channels

@@ -393,6 +393,7 @@ enum FurnaceGUIColors {
   GUI_COLOR_INSTR_SUPERVISION,
   GUI_COLOR_INSTR_UPD1771C,
   GUI_COLOR_INSTR_SID3,
+  GUI_COLOR_INSTR_I8244,
   GUI_COLOR_INSTR_KLATTSCH,
   GUI_COLOR_INSTR_UNKNOWN,
 
@@ -3407,6 +3408,7 @@ class FurnaceGUI {
   void insEditSCV(DivInstrument* ins);
   void insEditSID3(DivInstrument* ins);
   void insEditKlattsch(DivInstrument* ins);
+  void insEditI8244(DivInstrument* ins);
 
   // orders
   void drawOrderButtons();

@@ -442,6 +442,9 @@ void FurnaceGUI::drawInsEdit() {
           case DIV_INS_KLATTSCH:
             insEditKlattsch(ins);
             break;
+          case DIV_INS_I8244:
+            insEditI8244(ins);
+            break;
           default:
             if (ImGui::BeginTabItem(_("Error"))) {
               ImGui::Text(_("invalid instrument type! change it first."));
