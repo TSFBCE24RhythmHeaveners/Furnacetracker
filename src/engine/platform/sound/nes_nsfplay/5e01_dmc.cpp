@@ -44,16 +44,16 @@ namespace xgm
 
   I5E01_DMC::I5E01_DMC() : GETA_BITS(20)
   {
-    SetClock(DEFAULT_CLOCK);
-    SetRate(DEFAULT_RATE);
-    SetPal(false);
-    option[OPT_ENABLE_4011] = 1;
+    SetClock DEFAULT_CLOCK);
+    SetRate (DEFAULT_RATE);
+    SetPal (false);
+    option[OPT_ENABLE_4011] = 0;
     option[OPT_ENABLE_PNOISE] = 1;
     option[OPT_UNMUTE_ON_RESET] = 1;
-    option[OPT_DPCM_ANTI_CLICK] = 0;
-    option[OPT_NONLINEAR_MIXER] = 1;
+    option[OPT_DPCM_ANTI_CLICK] = 1;
+    option[OPT_NONLINEAR_MIXER] = 0;
     option[OPT_RANDOMIZE_NOISE] = 1;
-    option[OPT_RANDOMIZE_TRI] = 1;
+	  option[OPT_RANDOMIZE_TRI] = 1;
     option[OPT_TRI_MUTE] = 1;
     option[OPT_DPCM_REVERSE] = 0;
     tnd_table[0][0][0][0] = 0;
@@ -160,6 +160,35 @@ namespace xgm
     static unsigned int wavtbl[4][32] =
     {
       {
+        8, 8, 8, 8, 8, 8, 8, 8,
+        8, 8, 8, 8, 8, 8, 8, 8,
+        8, 8, 8, 8, 8, 8, 8, 8,
+        8, 8, 8, 8, 8, 8, 8, 8,
+      },
+      {
+        9, 9, 9, 9, 8, 8, 8, 8,
+        7, 7, 7, 7, 6, 6, 6, 6,
+        6, 6, 6, 6, 7, 7, 7, 7,
+        8, 8, 8, 8, 9, 9, 9, 9,
+      },
+      {
+        11,11,10,10,9, 9, 8, 8,
+        7, 7, 6, 6, 5, 5, 4, 4,
+        4, 4, 5, 5, 6, 6, 7, 7,
+        8, 8, 9, 9,10,10,11,11,
+      },
+      {
+        15,14,13,12,11,10, 9, 8,
+        7, 6, 5, 4, 3, 2, 1, 0,
+        0, 1, 2, 3, 4, 5, 6, 7,
+        8, 9,10,11,12,13,14,15,
+      },
+    };
+
+  /* legacy{
+    static unsigned int wavtbl[4][32] =
+    {
+      {
        15,14,13,12,11,10, 9, 8,
         7, 6, 5, 4, 3, 2, 1, 0,
         0, 1, 2, 3, 4, 5, 6, 7,
@@ -184,6 +213,7 @@ namespace xgm
         0, 0, 1, 1, 2, 3, 5, 6,
       },
     };
+*/
 
     if (linear_counter > 0 && length_counter[0] > 0
       && (!option[OPT_TRI_MUTE] || tri_freq > 0))
@@ -464,7 +494,7 @@ namespace xgm
     counter[1] = 0;
     counter[2] = 0;
     tphase = 0;
-    tduty = 0;
+    tduty = 3;
     nfreq = wavlen_table[0][0];
     dfreq = freq_table[0][0];
     tri_freq = 0;
