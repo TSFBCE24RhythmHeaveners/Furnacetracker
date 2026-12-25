@@ -276,7 +276,7 @@ const char* chanNames[CHANNEL_TYPE_MAX+1]={
   _N("Ext. Operator"), 
   _N("Drums"),
   _N("Slope"), // PowerNoise
-  _N("Wave"), // not wavetable (VERA, 5E01)
+  _N("Wave"), // wave type, not wavetable (VERA, 5E01)
   _N("PSG"),
   _N("Timer"), // CSM, SAA1099
 
@@ -1398,6 +1398,7 @@ const int availableSystems[]={
   DIV_SYSTEM_DAVE,
   DIV_SYSTEM_NDS,
   DIV_SYSTEM_5E01,
+  DIV_SYSTEM_8C06,
   DIV_SYSTEM_BIFURCATOR,
   DIV_SYSTEM_SID2,
   DIV_SYSTEM_OPL4,
@@ -1507,6 +1508,7 @@ const int chipsSpecial[]={
   DIV_SYSTEM_DAVE,
   DIV_SYSTEM_NDS,
   DIV_SYSTEM_5E01,
+  DIV_SYSTEM_8C06,
   DIV_SYSTEM_BIFURCATOR,
   DIV_SYSTEM_SID2,
   DIV_SYSTEM_SUPERVISION,
