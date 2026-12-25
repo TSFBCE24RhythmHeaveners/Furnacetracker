@@ -95,6 +95,7 @@ class DivPlatformNES: public DivDispatch {
   void acquire_puNES(blip_buffer_t** bb, size_t len);
   void acquire_NSFPlay(short** buf, size_t len);
   void acquire_NSFPlayE(short** buf, size_t len);
+  void acquire_NSFPlayC(short** buf, size_t len);
 
   public:
     void acquire(short** buf, size_t len);
