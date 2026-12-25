@@ -2,9 +2,9 @@ name: Build furnace
 
 on:
   push:
-    branches: master
+    branches: '**'
   pull_request:
-    branches: master
+    branches: '**'
 
 defaults:
   run:
@@ -331,8 +331,9 @@ jobs:
         tar -zcv -f ../${{ steps.package-identify.outputs.filename }} furnace
 
     - name: Upload artifact
-      if: ${{ github.repository == 'tildearrow/furnace' && github.ref_name == 'master' }}
+      if: ${{ github.repository == 'TSFBCE24RhythmHeaveners/Furnacetracker' && github.ref_name == 'master-alt' }}
       uses: actions/upload-artifact@v7.0.1
       with:
         name: ${{ steps.package-identify.outputs.id }}
         path: ${{ steps.package-identify.outputs.filename }}
+        
