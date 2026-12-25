@@ -944,6 +944,12 @@ void DivPlatformNES::setFlags(const DivConfig& flags) {
       e2_NP->SetClock(rate);
       e2_NP->SetRate(rate);
       e2_NP->SetPal(apuType==1);
+    } else if (isC) {
+      c1_NP->SetClock(rate);
+      c1_NP->SetRate(rate);
+      c2_NP->SetClock(rate);
+      c2_NP->SetRate(rate);
+      c2_NP->SetPal(apuType==1);
     } else {
       nes1_NP->SetClock(rate);
       nes1_NP->SetRate(rate);
@@ -1001,6 +1007,12 @@ void DivPlatformNES::set5E01(bool use) {
   isE=use;
   // for now
   if (isE) useNP=true;
+}
+
+void DivPlatformNES::set8C06(bool use) {
+  isC=use;
+  // for now
+  if (isC) useNP=true;
 }
 
 unsigned char DivPlatformNES::readDMC(unsigned short addr) {
@@ -1094,6 +1106,15 @@ int DivPlatformNES::init(DivEngine* p, int channels, int sugRate, const DivConfi
         data=readDMC(addr);
       });
       e2_NP->SetAPU(e1_NP);
+    } else if (isC) {
+      c1_NP=new xgm::I5E01_APU;
+      c1_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
+      c2_NP=new xgm::I5E01_DMC;
+      c2_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
+      c2_NP->SetMemory([this](unsigned short addr, unsigned int& data) {
+        data=readDMC(addr);
+      });
+      c2_NP->SetAPU(c1_NP);
     } else {
       nes1_NP=new xgm::NES_APU;
       nes1_NP->SetOption(xgm::NES_APU::OPT_NONLINEAR_MIXER,1);
@@ -1135,6 +1156,9 @@ void DivPlatformNES::quit() {
     if (isE) {
       delete e1_NP;
       delete e2_NP;
+    } else if (isC) {
+      delete c1_NP;
+      delete c2_NP;
     } else {
       delete nes1_NP;
       delete nes2_NP;
