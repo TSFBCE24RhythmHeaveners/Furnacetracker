@@ -67,6 +67,9 @@ void DivPlatformNES::doWrite(int ts, unsigned short addr, unsigned char data) {
     if (isE) {
       e1_NP->Write(addr,data);
       e2_NP->Write(addr,data);
+    } else if (isC) {
+      c1_NP->Write(addr,data);
+      c2_NP->Write(addr,data);
     } else {
       nes1_NP->Write(addr,data);
       nes2_NP->Write(addr,data);
