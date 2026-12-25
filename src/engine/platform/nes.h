@@ -75,6 +75,7 @@ class DivPlatformNES: public DivDispatch {
   bool goingToLoop;
   bool countMode;
   bool isE;
+  bool isC;
   struct NESAPU* nes;
   xgm::NES_APU* nes1_NP;
   xgm::NES_DMC* nes2_NP;
