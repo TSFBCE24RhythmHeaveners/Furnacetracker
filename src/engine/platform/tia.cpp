@@ -283,7 +283,7 @@ void DivPlatformTIA::tick(bool sysTick) {
         rWrite(0x19+i,0);
       }
       if (!softwarePitch) {
-        if (chan[i].tuneFreq>=128) chan[i].freq++;
+        if (chan[i].tuneFreq>=32) chan[i].freq++;
         rWrite(0x17+i,chan[i].freq);
         if (!skipRegisterWrites && dumpWrites) {
           addWrite(0xfffe0000+i,chan[i].freq<<8);
@@ -523,7 +523,7 @@ void DivPlatformTIA::notifyInsDeletion(void* ins) {
 }
 
 unsigned int DivPlatformTIA::getMaxFreq(int ch) {
-  return softwarePitch?0x1fff:0x1f;
+  return softwarePitch?0x3fff:0x0f;
 }
 
 void DivPlatformTIA::poke(unsigned int addr, unsigned short val) {
