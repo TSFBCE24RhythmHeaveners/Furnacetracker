@@ -945,10 +945,17 @@ void DivPlatformNES::reset() {
       e1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
       e2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
     } else {
-      nes1_NP->Reset();
-      nes2_NP->Reset();
-      nes1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
-      nes2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
+      if (isC) {
+        c1_NP->Reset();
+        c2_NP->Reset();
+        c1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
+        c2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
+      } else {
+        nes1_NP->Reset();
+        nes2_NP->Reset();
+        nes1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
+        nes2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
+      }
     }
   } else {
     apu_turn_on(nes,apuType);
