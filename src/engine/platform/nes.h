@@ -24,6 +24,7 @@
 
 #include "sound/nes_nsfplay/nes_apu.h"
 #include "sound/nes_nsfplay/5e01_apu.h"
+#include "sound/nes_nsfplay/8c06_apu.h"
 #include "../../fixedQueue.h"
 
 class DivPlatformNES: public DivDispatch {
@@ -79,6 +80,8 @@ class DivPlatformNES: public DivDispatch {
   xgm::NES_DMC* nes2_NP;
   xgm::I5E01_APU* e1_NP;
   xgm::I5E01_DMC* e2_NP;
+  xgm::I8C06_APU* c1_NP;
+  xgm::I8C06_DMC* c2_NP;
   unsigned char regPool[128];
   unsigned int* sampleOffDPCM;
   DivMemoryComposition memCompo;
