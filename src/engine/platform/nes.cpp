@@ -388,7 +388,7 @@ void DivPlatformNES::tick(bool sysTick) {
       }
       if (i!=2) {
         rWrite(0x4000+i*4,(chan[i].envMode<<4)|chan[i].outVol|((chan[i].duty&3)<<6));
-      } else if (isE) {
+      } else if (isE || isC) {
         rWrite(0x4000+9,chan[i].duty);
       }
       if (i==3) { // noise
@@ -427,7 +427,7 @@ void DivPlatformNES::tick(bool sysTick) {
             }
           }
           ntPos+=chan[i].pitch2;
-          if (isE) {
+          if (isE || isC) {
             chan[i].freq=31-(ntPos&31);
           } else if (parent->song.compatFlags.properNoiseLayout) {
             chan[i].freq=15-(ntPos&15);
@@ -736,7 +736,7 @@ int DivPlatformNES::dispatch(DivCommand c) {
       chan[c.chan].duty=c.value;
       if (c.chan==3) { // noise
         chan[c.chan].freqChanged=true;
-      } else if (c.chan==2 && isE) {
+      } else if (c.chan==2 && (isE || isC)) {
         rWrite(0x4000+9,chan[c.chan].duty);
       } else if (c.chan<2) {
         rWrite(0x4000+c.chan*4,(chan[c.chan].active?((chan[c.chan].envMode<<4)|chan[c.chan].outVol):0x30)|((chan[c.chan].duty&3)<<6));
@@ -852,8 +852,13 @@ void DivPlatformNES::muteChannel(int ch, bool mute) {
       e1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
       e2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
     } else {
-      nes1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
-      nes2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
+      if (isC) {
+        e1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
+        e2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
+      } else {
+        nes1_NP->SetMask(((int)isMuted[0])|(isMuted[1]<<1));
+        nes2_NP->SetMask(((int)isMuted[2])|(isMuted[3]<<1)|(isMuted[4]<<2));
+      }
     }
   } else {
     nes->muted[ch]=mute;
@@ -975,7 +980,7 @@ bool DivPlatformNES::keyOffAffectsArp(int ch) {
 }
 
 bool DivPlatformNES::hasAcquireDirect() {
-  return (!useNP && !isE);
+  return (!useNP && !isE && isC);
 }
 
 void DivPlatformNES::setFlags(const DivConfig& flags) {
