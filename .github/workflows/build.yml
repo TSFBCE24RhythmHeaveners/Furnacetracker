@@ -2,9 +2,9 @@ name: Build furnace
 
 on:
   push:
-    branches: master
+    branches: ${{ github.workspace }}
   pull_request:
-    branches: master
+    branches: ${{ github.workspace }}
 
 defaults:
   run:
@@ -336,3 +336,4 @@ jobs:
       with:
         name: ${{ steps.package-identify.outputs.id }}
         path: ${{ steps.package-identify.outputs.filename }}
+        
