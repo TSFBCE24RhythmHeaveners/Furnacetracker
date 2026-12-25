@@ -312,6 +312,7 @@ void DivDispatchContainer::init(DivSystem sys, DivEngine* eng, int chanCount, do
         ((DivPlatformNES*)dispatch)->setNSFPlay(eng->getConfInt("nesCore",0)==1);
       }
       ((DivPlatformNES*)dispatch)->set5E01(false);
+      ((DivPlatformNES*)dispatch)->set8C06(false);
       break;
     case DIV_SYSTEM_C64_6581:
     case DIV_SYSTEM_C64_PCM:
@@ -770,6 +771,17 @@ void DivDispatchContainer::init(DivSystem sys, DivEngine* eng, int chanCount, do
         ((DivPlatformNES*)dispatch)->setNSFPlay(eng->getConfInt("nesCore",0)==1);
       }
       ((DivPlatformNES*)dispatch)->set5E01(true);
+      ((DivPlatformNES*)dispatch)->set8C06(false);
+      break;
+    case DIV_SYSTEM_8C06:
+      dispatch=new DivPlatformNES;
+      if (isRender) {
+        ((DivPlatformNES*)dispatch)->setNSFPlay(eng->getConfInt("nesCoreRender",0)==1);
+      } else {
+        ((DivPlatformNES*)dispatch)->setNSFPlay(eng->getConfInt("nesCore",0)==1);
+      }
+      ((DivPlatformNES*)dispatch)->set5E01(false);
+      ((DivPlatformNES*)dispatch)->set8C06(true);
       break;
     case DIV_SYSTEM_SID2:
       dispatch=new DivPlatformSID2;
