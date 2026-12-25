@@ -2,9 +2,9 @@ name: Build furnace
 
 on:
   push:
-    branches: ${{ github.workspace }}
+    branches: '**'
   pull_request:
-    branches: ${{ github.workspace }}
+    branches: '**'
 
 defaults:
   run:
