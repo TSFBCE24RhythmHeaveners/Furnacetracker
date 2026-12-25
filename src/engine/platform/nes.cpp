@@ -67,12 +67,14 @@ void DivPlatformNES::doWrite(int ts, unsigned short addr, unsigned char data) {
     if (isE) {
       e1_NP->Write(addr,data);
       e2_NP->Write(addr,data);
-    } else if (isC) {
-      c1_NP->Write(addr,data);
-      c2_NP->Write(addr,data);
     } else {
-      nes1_NP->Write(addr,data);
-      nes2_NP->Write(addr,data);
+      if (isC) {
+        c1_NP->Write(addr,data);
+        c2_NP->Write(addr,data);
+      } else {
+        nes1_NP->Write(addr,data);
+        nes2_NP->Write(addr,data);
+      }
     }
   } else {
     apu_wr_reg(nes,ts,addr,data);
@@ -240,12 +242,60 @@ void DivPlatformNES::acquire_NSFPlayE(short** buf, size_t len) {
   }
 }
 
+void DivPlatformNES::acquire_NSFPlayC(short** buf, size_t len) {
+  int out1[2];
+  int out2[2];
+  const int pcmAdvance=1;
+
+  for (int i=0; i<5; i++) {
+    oscBuf[i]->begin(len);
+  }
+
+  for (size_t i=0; i<len; i++) {
+    doPCM;
+
+    if (!writes.empty()) {
+      QueuedWrite w=writes.front();
+      doWrite(i,w.addr,w.val);
+      regPool[w.addr&0x1f]=w.val;
+      writes.pop();
+    }
+
+    c1_NP->Tick(8);
+    c2_NP->TickFrameSequence(8);
+    c2_NP->Tick(8);
+    c1_NP->Render(out1);
+    c2_NP->Render(out2);
+
+    int sample=(out1[0]+out1[1]+out2[0]+out2[1])<<1;
+    if (sample>32767) sample=32767;
+    if (sample<-32768) sample=-32768;
+    buf[0][i]=sample;
+    if (++writeOscBuf>=4) {
+      writeOscBuf=0;
+      oscBuf[0]->putSample(i,e1_NP->out[0]<<11);
+      oscBuf[1]->putSample(i,e1_NP->out[1]<<11);
+      oscBuf[2]->putSample(i,e2_NP->out[0]<<11);
+      oscBuf[3]->putSample(i,e2_NP->out[1]<<11);
+      oscBuf[4]->putSample(i,e2_NP->out[2]<<8);
+    }
+  }
+
+  for (int i=0; i<5; i++) {
+    oscBuf[i]->end(len);
+  }
+}
+
 void DivPlatformNES::acquire(short** buf, size_t len) {
   if (!useNP) return;
   if (isE) {
     acquire_NSFPlayE(buf,len);
   } else {
-    acquire_NSFPlay(buf,len);
+    if (isC) {
+      acquire_NSFPlayC(buf,len);
+    } else {
+      acquire_NSFPlay(buf,len);
+    }
   }
 }
 
@@ -947,18 +997,20 @@ void DivPlatformNES::setFlags(const DivConfig& flags) {
       e2_NP->SetClock(rate);
       e2_NP->SetRate(rate);
       e2_NP->SetPal(apuType==1);
-    } else if (isC) {
-      c1_NP->SetClock(rate);
-      c1_NP->SetRate(rate);
-      c2_NP->SetClock(rate);
-      c2_NP->SetRate(rate);
-      c2_NP->SetPal(apuType==1);
     } else {
-      nes1_NP->SetClock(rate);
-      nes1_NP->SetRate(rate);
-      nes2_NP->SetClock(rate);
-      nes2_NP->SetRate(rate);
-      nes2_NP->SetPal(apuType==1);
+        if (isC) {
+        c1_NP->SetClock(rate);
+        c1_NP->SetRate(rate);
+        c2_NP->SetClock(rate);
+        c2_NP->SetRate(rate);
+        c2_NP->SetPal(apuType==1);
+      } else {
+        nes1_NP->SetClock(rate);
+        nes1_NP->SetRate(rate);
+        nes2_NP->SetClock(rate);
+        nes2_NP->SetRate(rate);
+        nes2_NP->SetPal(apuType==1);
+      }
     }
   } else {
     nes->apu.type=apuType;
@@ -1109,24 +1161,26 @@ int DivPlatformNES::init(DivEngine* p, int channels, int sugRate, const DivConfi
         data=readDMC(addr);
       });
       e2_NP->SetAPU(e1_NP);
-    } else if (isC) {
-      c1_NP=new xgm::I8C06_APU;
-      c1_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
-      c2_NP=new xgm::I8C06_DMC;
-      c2_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
-      c2_NP->SetMemory([this](unsigned short addr, unsigned int& data) {
-        data=readDMC(addr);
-      });
-      c2_NP->SetAPU(c1_NP);
     } else {
-      nes1_NP=new xgm::NES_APU;
-      nes1_NP->SetOption(xgm::NES_APU::OPT_NONLINEAR_MIXER,1);
-      nes2_NP=new xgm::NES_DMC;
-      nes2_NP->SetOption(xgm::NES_DMC::OPT_NONLINEAR_MIXER,1);
-      nes2_NP->SetMemory([this](unsigned short addr, unsigned int& data) {
-        data=readDMC(addr);
-      });
-      nes2_NP->SetAPU(nes1_NP);
+      if (isC) {
+        c1_NP=new xgm::I8C06_APU;
+        c1_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
+        c2_NP=new xgm::I8C06_DMC;
+        c2_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
+        c2_NP->SetMemory([this](unsigned short addr, unsigned int& data) {
+          data=readDMC(addr);
+        });
+        c2_NP->SetAPU(c1_NP);
+      } else {
+        nes1_NP=new xgm::NES_APU;
+        nes1_NP->SetOption(xgm::NES_APU::OPT_NONLINEAR_MIXER,1);
+        nes2_NP=new xgm::NES_DMC;
+        nes2_NP->SetOption(xgm::NES_DMC::OPT_NONLINEAR_MIXER,1);
+        nes2_NP->SetMemory([this](unsigned short addr, unsigned int& data) {
+          data=readDMC(addr);
+        });
+        nes2_NP->SetAPU(nes1_NP);
+      }
     }
   } else {
     nes=new struct NESAPU;
@@ -1159,12 +1213,14 @@ void DivPlatformNES::quit() {
     if (isE) {
       delete e1_NP;
       delete e2_NP;
-    } else if (isC) {
-      delete c1_NP;
-      delete c2_NP;
     } else {
-      delete nes1_NP;
-      delete nes2_NP;
+      if (isC) {
+        delete c1_NP;
+        delete c2_NP;
+      } else {
+        delete nes1_NP;
+        delete nes2_NP;
+      }
     }
   } else {
     delete nes;
