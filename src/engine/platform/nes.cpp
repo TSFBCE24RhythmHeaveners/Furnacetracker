@@ -1107,9 +1107,9 @@ int DivPlatformNES::init(DivEngine* p, int channels, int sugRate, const DivConfi
       });
       e2_NP->SetAPU(e1_NP);
     } else if (isC) {
-      c1_NP=new xgm::I5E01_APU;
+      c1_NP=new xgm::I8C06_APU;
       c1_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
-      c2_NP=new xgm::I5E01_DMC;
+      c2_NP=new xgm::I8C06_DMC;
       c2_NP->SetOption(xgm::I8C06_APU::OPT_NONLINEAR_MIXER,0);
       c2_NP->SetMemory([this](unsigned short addr, unsigned int& data) {
         data=readDMC(addr);
