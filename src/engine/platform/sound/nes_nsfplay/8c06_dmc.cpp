@@ -195,7 +195,7 @@ namespace xgm
       }
     }
 
-    unsigned int ret = tritbl[tphase];
+    unsigned int ret = wavtbl[tduty][tphase];
     return ret;
   }
 
