@@ -115,6 +115,7 @@ class DivPlatformNES: public DivDispatch {
     unsigned char readDMC(unsigned short addr);
     void setNSFPlay(bool use);
     void set5E01(bool use);
+    void set8C06(bool use);
     void setFlags(const DivConfig& flags);
     void notifyInsDeletion(void* ins);
     void notifyPitchTable(int sample=-1);
