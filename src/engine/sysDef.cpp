@@ -2715,7 +2715,7 @@ void DivEngine::registerSystems() {
 
   sysDefs[DIV_SYSTEM_5E01]=new DivSysDef(
     _("Sputnix 8C06 (Replaces 5E01)"), NULL, 0xf1, 0, 5, 5, 5,
-    false, true, 0x161, false, (1U<<DIV_SAMPLE_DEPTH_1BIT_DPCM)|(1U<<DIV_SAMPLE_DEPTH_8BIT), 0, 0,
+    false, true, 0x161, false, (1U<<DIV_SAMPLE_DEPTH_1BIT_DPCM)|(1U<<DIV_SAMPLE_DEPTH_8BIT), 0, 0, DIV_SYSTEM_NULL,
     _("a fantasy sound chip created by Sputnix5335. it is based on Ricoh 2A03, adding a couple features such as 32 noise pitches, an extra duty cycle, and triangle volume control."),
     DivChanDefFunc({
       DivChanDef(_("Pulse 1") , "S1" , DIV_CH_PULSE, DIV_INS_NES),
