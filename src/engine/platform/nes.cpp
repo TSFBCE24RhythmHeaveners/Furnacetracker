@@ -1000,7 +1000,7 @@ void DivPlatformNES::setNSFPlay(bool use) {
 void DivPlatformNES::set5E01(bool use) {
   isE=use;
   // for now
-  if (isE) useNP=true;
+  if (isE) useNP=use;
 }
 
 unsigned char DivPlatformNES::readDMC(unsigned short addr) {
