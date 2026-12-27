@@ -2716,17 +2716,17 @@ void DivEngine::registerSystems() {
   sysDefs[DIV_SYSTEM_5E01]=new DivSysDef(
     _("Sputnix 8C06 (sorry 5E01)"), NULL, 0xf1, 0, 5, 5, 5,
     false, true, 0x161, false, (1U<<DIV_SAMPLE_DEPTH_1BIT_DPCM)|(1U<<DIV_SAMPLE_DEPTH_8BIT), 0, 0, DIV_SYSTEM_NULL,
-    _("a fantasy sound chip created by Sputnix5335. it is based on Ricoh 2A03, adding a couple features such as 32 noise pitches, an extra duty cycle, and a sine wave with volume control"),
+    _("a fantasy sound chip created by Sputnix5335. it is based on Ricoh 2A03, adding a couple features such as 32 noise pitches, an extra duty cycle, and a three-step volume control for sine and triangle."),
     DivChanDefFunc({
       DivChanDef(_("Pulse 1"), "S1" , DIV_CH_PULSE, DIV_INS_NES),
       DivChanDef(_("Pulse 2"), "S2" , DIV_CH_PULSE, DIV_INS_NES),
-      DivChanDef(_("Sine")   , "SN" , DIV_CH_WAVE , DIV_INS_NES),
+      DivChanDef(_("Bass")   , "BS" , DIV_CH_WAVE , DIV_INS_NES),
       DivChanDef(_("Noise")  , "NO" , DIV_CH_NOISE, DIV_INS_NES),
       DivChanDef(_("DPCM")   , "DMC", DIV_CH_PCM  , DIV_INS_NES, DIV_INS_AMIGA, DIV_CHFLAG_NO_VOLUME)
     }),
     {
       {0x11, {DIV_CMD_NES_DMC, _("11xx: Write to delta modulation counter (0 to 7F)")}},
-      {0x12, {DIV_CMD_STD_NOISE_MODE, _("12xx: Set duty cycle/triangle volume/noise mode (pulse/triangle: 0 to 3; noise: 0 or 1)")}},
+      {0x12, {DIV_CMD_STD_NOISE_MODE, _("12xx: Set duty cycle/bass mode/noise mode (pulse/bass: 0 to 3; noise: 0 or 1)")}},
       {0x13, {DIV_CMD_NES_SWEEP, _("13xy: Sweep up (x: time; y: shift)"),constVal<0>,effectVal}},
       {0x14, {DIV_CMD_NES_SWEEP, _("14xy: Sweep down (x: time; y: shift)"),constVal<1>,effectVal}},
       {0x15, {DIV_CMD_NES_ENV_MODE, _("15xx: Set envelope mode (0: envelope, 1: length, 2: looping, 3: constant)")}},
