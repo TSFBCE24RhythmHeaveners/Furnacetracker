@@ -271,7 +271,7 @@ void DivPlatformTIA::tick(bool sysTick) {
         }
         bf+=chan[i].pitch+chan[i].pitch2;
         int freq=dealWithFreqNew(shape,bf);
-        if (freq>=31*256) freq=31*256;
+        if (freq>=127*256) freq=127*256;
         if (softwarePitch && !skipRegisterWrites && dumpWrites) {
           addWrite(0xfffe0000+i,freq);
         }
