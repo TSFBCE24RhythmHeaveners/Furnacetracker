@@ -303,7 +303,7 @@ void DivPlatformTIA::tick(bool sysTick) {
         if (softwarePitch && !skipRegisterWrites && dumpWrites) {
           addWrite(0xfffe0000+i,freq);
         }
-        chan[i].freq=freq>>2;
+        chan[i].freq=freq>>8;
         chan[i].tuneFreq=freq&255;
       }
 
