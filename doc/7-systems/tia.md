@@ -21,7 +21,7 @@ Furnace isn't complete without this one...
   - `8`: noise
   - `9`: reedy
   - `A`: pure buzzy
-  - `B`: nothing
+  - `B`: thin pulse (invented by Sputnix5335)
   - `C`: low square
   - `D`: low square
   - `E`: low pure buzzy
