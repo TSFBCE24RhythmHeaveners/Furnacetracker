@@ -121,7 +121,7 @@ unsigned char DivPlatformTIA::dealWithFreq(unsigned char shape, int base, int pi
   if (mult<0.5) mult=0.5;
   int ret=0;
   switch (shape) {
-    case 1: // buzzy
+    case 1: case 11: // buzzy (waveform 11 invented by Sputnix5335)
       ret=ceil(31400/(30.6*mult))-1;
       break;
     case 2: // low buzzy
@@ -135,9 +135,6 @@ unsigned char DivPlatformTIA::dealWithFreq(unsigned char shape, int base, int pi
       break;
     case 6: case 7: case 8: case 9: case 10: // pure buzzy/reedy/noise
       ret=ceil(31400/(63*mult))-1;
-      break;
-    case 11: // thin pulse (invented by Sputnix5335)
-      ret=ceil(31400/(30.6*mult))-1;
       break;
     case 12: case 13: // low square
       ret=round(31400/(4.0*3*mult))-1;
@@ -157,7 +154,7 @@ int DivPlatformTIA::dealWithFreqNew(int shape, int bp) {
   double mult=(parent->song.tuning*0.0625)*pow(2.0,double(768+bp)/(256.0*12.0));
   double clock=chipClock/28.5;
   switch (shape) {
-    case 1: // buzzy
+    case 1: case 11: // buzzy
       mult*=30;
       break;
     case 2: // low buzzy
@@ -174,9 +171,6 @@ int DivPlatformTIA::dealWithFreqNew(int shape, int bp) {
       break;
     case 8: // noise
       mult*=63.875;
-      break;
-    case 11: // thin pulse (invented by Sputnix5335)
-      mult*=30;
       break;
     case 12: case 13: // low square
       mult*=12;
@@ -299,7 +293,7 @@ void DivPlatformTIA::tick(bool sysTick) {
         }
         bf+=chan[i].pitch+chan[i].pitch2;
         int freq=dealWithFreqNew(shape,bf);
-        if (freq>=127*256) freq=127*256;
+        if (freq>=31*256) freq=31*256;
         if (softwarePitch && !skipRegisterWrites && dumpWrites) {
           addWrite(0xfffe0000+i,freq);
         }
