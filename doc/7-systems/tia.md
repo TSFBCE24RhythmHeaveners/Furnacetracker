@@ -49,7 +49,7 @@ this chip uses the [TIA](../4-instrument/tia.md) instrument editor.
 
 the arp macro's fixed mode operates differently, writing the direct pitch to the chip. here's a list of pitches.
 
-### shape 1
+### shape 1 (higher freqs of 11)
 
 | pitch |    NTSC | note | cent |    PAL  | note | cent
 |------:|--------:|:----:|-----:|--------:|:----:|-----:
@@ -86,7 +86,7 @@ the arp macro's fixed mode operates differently, writing the direct pitch to the
 |    30 |    67.6 |  C#2 |  -44 |    67.1 |  C-2 |  +44
 |    31 |    65.5 |  C-2 |   +3 |    65.0 |  C-2 |  -11
 
-### shapes 2 and 3
+### shapes 2 and 3 (lower freqs of 11)
 
 | pitch |    NTSC | note | cent |    PAL  | note | cent
 |------:|--------:|:----:|-----:|--------:|:----:|-----:
