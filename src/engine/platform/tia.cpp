@@ -130,11 +130,14 @@ unsigned char DivPlatformTIA::dealWithFreq(unsigned char shape, int base, int pi
     case 3: // flangy
       ret=ceil(31400/(60*mult))-1;
       break;
-    case 4: case 5: case 11: // square/(thin pulse, waveform 11 invented by Sputnix5335)
+    case 4: case 5: // square
       ret=ceil(31400/(4.05*mult))-1;
       break;
     case 6: case 7: case 8: case 9: case 10: // pure buzzy/reedy/noise
       ret=ceil(31400/(63*mult))-1;
+      break;
+    case 11: // (thin pulse, waveform 11 invented by Sputnix5335)
+      ret=ceil(31400/(30.6*mult))-1;
       break;
     case 12: case 13: // low square
       ret=round(31400/(4.0*3*mult))-1;
@@ -163,7 +166,7 @@ int DivPlatformTIA::dealWithFreqNew(int shape, int bp) {
     case 3: // flangy
       mult*=58.125;
       break;
-    case 4: case 5: case 11: // square/(thin pulse, waveform 11 invented by Sputnix5335)
+    case 4: case 5: // square
       mult*=4;
       break;
     case 6: case 7: case 9: case 10: // pure buzzy/reedy
@@ -171,6 +174,9 @@ int DivPlatformTIA::dealWithFreqNew(int shape, int bp) {
       break;
     case 8: // noise
       mult*=63.875;
+      break;
+    case 11: // (thin pulse, waveform 11 invented by Sputnix5335)
+      mult*=30;
       break;
     case 12: case 13: // low square
       mult*=12;
