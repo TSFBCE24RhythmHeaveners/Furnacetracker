@@ -850,6 +850,7 @@ src/engine/fileOpsSample.cpp
 src/engine/filePlayer.cpp
 src/engine/filter.cpp
 src/engine/instrument.cpp
+src/engine/legacyChipUpgrade.cpp
 src/engine/legacySample.cpp
 src/engine/macroInt.cpp
 src/engine/pattern.cpp
@@ -857,6 +858,7 @@ src/engine/pitchTable.cpp
 src/engine/playback.cpp
 src/engine/sample.cpp
 src/engine/song.cpp
+src/engine/sysChange.cpp
 src/engine/sysDef.cpp
 src/engine/wavetable.cpp
 src/engine/waveSynth.cpp
@@ -865,8 +867,7 @@ src/engine/vgmOps.cpp
 src/engine/s98Ops.cpp
 
 src/engine/platform/abstract.cpp
-src/engine/platform/genesis.cpp
-src/engine/platform/genesisext.cpp
+src/engine/platform/opn.cpp
 src/engine/platform/sms.cpp
 src/engine/platform/opll.cpp
 src/engine/platform/gb.cpp
@@ -877,13 +878,10 @@ src/engine/platform/c64.cpp
 src/engine/platform/arcade.cpp
 src/engine/platform/tx81z.cpp
 src/engine/platform/ym2203.cpp
-src/engine/platform/ym2203ext.cpp
 src/engine/platform/ym2608.cpp
-src/engine/platform/ym2608ext.cpp
 src/engine/platform/ym2610.cpp
-src/engine/platform/ym2610ext.cpp
 src/engine/platform/ym2610b.cpp
-src/engine/platform/ym2610bext.cpp
+src/engine/platform/ym2612.cpp
 src/engine/platform/ay.cpp
 src/engine/platform/ay8930.cpp
 src/engine/platform/opl.cpp
@@ -941,6 +939,7 @@ src/engine/platform/sid2.cpp
 src/engine/platform/sid3.cpp
 src/engine/platform/multipcm.cpp
 src/engine/platform/pcmdac.cpp
+src/engine/platform/pwm.cpp
 src/engine/platform/dummy.cpp
 
 src/engine/export/abstract.cpp
@@ -1064,6 +1063,7 @@ src/gui/insEdit/swan.cpp
 src/gui/insEdit/t6w28.cpp
 src/gui/insEdit/ted.cpp
 src/gui/insEdit/tia.cpp
+src/gui/insEdit/timer.cpp
 src/gui/insEdit/vboy.cpp
 src/gui/insEdit/vera.cpp
 src/gui/insEdit/vic.cpp
