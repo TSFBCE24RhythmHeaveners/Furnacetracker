@@ -1005,10 +1005,10 @@ void DivEngine::registerSystems() {
     false, true, 0x161, false, (1U<<DIV_SAMPLE_DEPTH_1BIT_DPCM)|(1U<<DIV_SAMPLE_DEPTH_8BIT), 0, 0, DIV_SYSTEM_NULL,
     _("also known as Famicom in Japan, it's the most well-known game console of the '80s."),
     DivChanDefFunc({
-      DivChanDef(_("Pulse 1") , "S1" , DIV_CH_PULSE, DIV_INS_NES),
-      DivChanDef(_("Pulse 2") , "S2" , DIV_CH_PULSE, DIV_INS_NES),
-      DivChanDef(_("Triangle"), "TR" , DIV_CH_WAVE , DIV_INS_NES),
-      DivChanDef(_("Noise")   , "NO" , DIV_CH_NOISE, DIV_INS_NES),
+      DivChanDef(_("Pulse 1") , "S1" , DIV_CH_PULSE, DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Pulse 2") , "S2" , DIV_CH_PULSE, DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Triangle"), "TR" , DIV_CH_WAVE , DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Noise")   , "NO" , DIV_CH_NOISE, DIV_INS_NES, DIV_INS_VRC6),
       DivChanDef(_("DPCM")    , "DMC", DIV_CH_PCM  , DIV_INS_NES, DIV_INS_AMIGA, DIV_CHFLAG_NO_VOLUME)
     }),
     {
@@ -1394,9 +1394,9 @@ void DivEngine::registerSystems() {
     false, true, 0, false, 1U<<DIV_SAMPLE_DEPTH_8BIT, 0, 0, DIV_SYSTEM_NULL,
     _("an expansion chip for the Famicom, featuring a quirky sawtooth channel."),
     DivChanDefFunc({
-      DivChanDef(_("VRC6 1")  , "V1", DIV_CH_PULSE, DIV_INS_VRC6, DIV_INS_AMIGA),
-      DivChanDef(_("VRC6 2")  , "V2", DIV_CH_PULSE, DIV_INS_VRC6, DIV_INS_AMIGA),
-      DivChanDef(_("VRC6 Saw"), "VS", DIV_CH_WAVE , DIV_INS_VRC6_SAW)
+      DivChanDef(_("VRC6 1")  , "V1", DIV_CH_PULSE, DIV_INS_VRC6, DIV_INS_NES, DIV_INS_AMIGA),
+      DivChanDef(_("VRC6 2")  , "V2", DIV_CH_PULSE, DIV_INS_VRC6, DIV_INS_NES, DIV_INS_AMIGA),
+      DivChanDef(_("VRC6 Saw"), "VS", DIV_CH_WAVE , DIV_INS_VRC6_SAW, DIV_INS_VRC6, DIV_INS_NES)
     }),
     {
       {0x12, {DIV_CMD_STD_NOISE_MODE, _("12xx: Set duty cycle (pulse: 0 to 7)")}},
@@ -1437,8 +1437,8 @@ void DivEngine::registerSystems() {
     false, true, 0, false, 1U<<DIV_SAMPLE_DEPTH_8BIT, 0, 0, DIV_SYSTEM_NULL,
     _("an expansion chip for the Famicom, featuring a little-known PCM channel."),
     DivChanDefFunc({
-      DivChanDef(_("Pulse 1"), "S1" , DIV_CH_PULSE, DIV_INS_NES),
-      DivChanDef(_("Pulse 2"), "S2" , DIV_CH_PULSE, DIV_INS_NES),
+      DivChanDef(_("Pulse 1"), "S1" , DIV_CH_PULSE, DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Pulse 2"), "S2" , DIV_CH_PULSE, DIV_INS_NES, DIV_INS_VRC6),
       DivChanDef(_("PCM")    , "PCM", DIV_CH_PCM  , DIV_INS_AMIGA)
     }),
     {
@@ -2719,11 +2719,11 @@ void DivEngine::registerSystems() {
     false, true, 0x161, false, (1U<<DIV_SAMPLE_DEPTH_1BIT_DPCM)|(1U<<DIV_SAMPLE_DEPTH_8BIT), 0, 0, DIV_SYSTEM_NULL,
     _("a fantasy sound chip created by Euly. it is based on Ricoh 2A03, adding a couple features such as 32 noise pitches, an extra duty cycle, and three waveforms (besides triangle)."),
     DivChanDefFunc({
-      DivChanDef(_("Pulse 1"), "S1" , DIV_CH_PULSE, DIV_INS_NES),
-      DivChanDef(_("Pulse 2"), "S2" , DIV_CH_PULSE, DIV_INS_NES),
-      DivChanDef(_("Wave")   , "WA" , DIV_CH_WAVE , DIV_INS_NES),
-      DivChanDef(_("Noise")  , "NO" , DIV_CH_NOISE, DIV_INS_NES),
-      DivChanDef(_("DPCM")   , "DMC", DIV_CH_PCM  , DIV_INS_NES, DIV_INS_AMIGA, DIV_CHFLAG_NO_VOLUME)
+      DivChanDef(_("Pulse 1"), "S1" , DIV_CH_PULSE, DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Pulse 2"), "S2" , DIV_CH_PULSE, DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Wave")   , "WA" , DIV_CH_WAVE , DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("Noise")  , "NO" , DIV_CH_NOISE, DIV_INS_NES, DIV_INS_VRC6),
+      DivChanDef(_("DPCM")   , "DMC", DIV_CH_PCM  , DIV_INS_NES, DIV_INS_VRC6, DIV_INS_AMIGA, DIV_CHFLAG_NO_VOLUME)
     }),
     {
       {0x11, {DIV_CMD_NES_DMC, _("11xx: Write to delta modulation counter (0 to 7F)")}},
