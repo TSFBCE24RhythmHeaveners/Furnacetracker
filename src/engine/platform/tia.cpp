@@ -275,7 +275,7 @@ void DivPlatformTIA::tick(bool sysTick) {
       } else {
         int bf=chan[i].baseFreq+(chan[i].arpOff<<8)-0x3c00;
         int shape=chan[i].shape;
-        if (shape==4 {
+        if (shape==4) {
           if (bf<40*256) {
             shape=6;
             rWrite(0x15+i,6);
