@@ -263,7 +263,7 @@ void DivPlatformTIA::tick(bool sysTick) {
           if (bf<24*256) {
             rWrite(0x15+i,3);
             chan[i].freq=dealWithFreq(3,bf,chan[i].pitch+chan[i].pitch2);
-          } else if (bf<255*256) {
+          } else if (bf<127*256) {
             rWrite(0x15+i,1);
             chan[i].freq=dealWithFreq(1,bf,chan[i].pitch+chan[i].pitch2);
           } else {
@@ -295,7 +295,7 @@ void DivPlatformTIA::tick(bool sysTick) {
           if (bf<24*256) {
             shape=3;
             rWrite(0x15+i,3);
-          } else if (bf<255*256) {
+          } else if (bf<127*256) {
             shape=1;
             rWrite(0x15+i,1);
           } else {
