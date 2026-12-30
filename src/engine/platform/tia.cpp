@@ -275,21 +275,15 @@ void DivPlatformTIA::tick(bool sysTick) {
       } else {
         int bf=chan[i].baseFreq+(chan[i].arpOff<<8)-0x3c00;
         int shape=chan[i].shape;
-        if (shape==4) {
+        if (shape==4 || shape==5) {
           if (bf<40*256) {
-            shape=6;
-            rWrite(0x15+i,6);
-          } else if (bf<59*256) {
-            shape=12;
-            rWrite(0x15+i,12);
-          } else {
-            rWrite(0x15+i,4);
-          }
-        }
-        if (shape==5) {
-          if (bf<40*256) {
-            shape=14;
-            rWrite(0x15+i,14);
+            if (softwarePitch) {
+              shape=14;
+              rWrite(0x15+i,14);
+            } else {
+              shape=6;
+              rWrite(0x15+i,6);
+            }
           } else if (bf<59*256) {
             shape=12;
             rWrite(0x15+i,12);
@@ -299,8 +293,13 @@ void DivPlatformTIA::tick(bool sysTick) {
         }
         if (shape==11) {
           if (bf<24*256) {
-            shape=2;
-            rWrite(0x15+i,2);
+            if (softwarePitch) {
+              shape=2;
+              rWrite(0x15+i,2);
+            } else {
+              shape=3;
+              rWrite(0x15+i,3);
+            }
           } else if (bf<127*256) {
             shape=1;
             rWrite(0x15+i,1);
