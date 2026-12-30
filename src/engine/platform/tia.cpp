@@ -290,8 +290,7 @@ void DivPlatformTIA::tick(bool sysTick) {
           } else {
             rWrite(0x15+i,4);
           }
-        }
-        if (shape==11) {
+        } else if (shape==11) {
           if (bf<24*256) {
             shape=3;
             rWrite(0x15+i,3);
