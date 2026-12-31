@@ -2,6 +2,7 @@
 #include "5e01_apu.h"
 
 #include "common.h"
+#include "../../nes.h"
 #include <assert.h>
 #include <cstdlib>
 
